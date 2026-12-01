@@ -1,88 +1,174 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse phones, laptops, tablets and accessories. Search, filter and compare specs before you buy.">
     <title>Our Products | Tech Gadget Store</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <header>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-        <h1>Tech Gadget Store</h1>
+    <header class="site-header">
+        <a class="logo" href="index.html">Tech Gadget Store</a>
 
-        <nav>
+        <form class="search-form" id="search-form" role="search" action="products.html" method="get">
+            <label for="search-input" class="visually-hidden">Search products</label>
+            <input type="search" id="search-input" name="q" placeholder="Search phones, laptops, accessories">
+            <button type="submit">Search</button>
+        </form>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="products.html" aria-current="page">Products</a>
+            <a href="compare.html">Compare</a>
+            <a href="cart.html">Cart <span class="cart-badge" id="cart-count" aria-label="Items in cart">0</span></a>
+            <a href="order.html">Order</a>
+        </nav>
+    </header>
+
+    <main id="main-content">
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a> / <span>Products</span>
+        </nav>
+
+        <h1>Our Products</h1>
+        <p>Browse our available gadgets. Pick two to compare their specs.</p>
+
+        <!-- Filter bar -->
+        <section class="filter-bar" aria-label="Filter products">
+            <div class="filter-group" role="group" aria-label="Category">
+                <button type="button" class="filter-btn is-active" data-category="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-btn" data-category="phones" aria-pressed="false">Phones</button>
+                <button type="button" class="filter-btn" data-category="laptops" aria-pressed="false">Laptops</button>
+                <button type="button" class="filter-btn" data-category="tablets" aria-pressed="false">Tablets</button>
+                <button type="button" class="filter-btn" data-category="accessories" aria-pressed="false">Accessories</button>
+            </div>
+
+            <p class="result-count" id="result-count" aria-live="polite">Showing 5 products</p>
+        </section>
+
+        <!-- Product grid -->
+        <section class="product-grid" id="product-grid" aria-label="Products">
+
+            <article class="product-card" data-id="p1" data-name="Samsung Galaxy S25" data-price="85000" data-category="phones"
+                data-image="images/phones/samsung.jpg"
+                data-specs='{"RAM":"12GB","Storage":"256GB","Display":"6.2 in","Battery":"4000 mAh"}'>
+                <img src="images/phones/samsung.jpg" alt="Samsung Galaxy S25" width="240" height="240" loading="lazy">
+                <h2 class="product-name">Samsung Galaxy S25</h2>
+                <p class="price">Ksh 85,000</p>
+                <dl class="specs">
+                    <div><dt>RAM</dt><dd>12GB</dd></div>
+                    <div><dt>Storage</dt><dd>256GB</dd></div>
+                </dl>
+                <div class="card-actions">
+                    <button type="button" class="btn btn-primary" data-action="add-to-cart">Add to cart</button>
+                    <button type="button" class="btn btn-secondary" data-action="compare" aria-pressed="false">Compare</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-id="p2" data-name="HP EliteBook Laptop" data-price="65000" data-category="laptops"
+                data-image="images/laptops/hp.jpg"
+                data-specs='{"RAM":"16GB","Storage":"512GB SSD","Display":"14 in","Battery":"10 hours"}'>
+                <img src="images/laptops/hp.jpg" alt="HP EliteBook Laptop" width="240" height="240" loading="lazy">
+                <h2 class="product-name">HP EliteBook Laptop</h2>
+                <p class="price">Ksh 65,000</p>
+                <dl class="specs">
+                    <div><dt>RAM</dt><dd>16GB</dd></div>
+                    <div><dt>Storage</dt><dd>512GB SSD</dd></div>
+                </dl>
+                <div class="card-actions">
+                    <button type="button" class="btn btn-primary" data-action="add-to-cart">Add to cart</button>
+                    <button type="button" class="btn btn-secondary" data-action="compare" aria-pressed="false">Compare</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-id="p3" data-name="JBL Wireless Headphones" data-price="8500" data-category="accessories"
+                data-image="images/accessories/jbl.jpg"
+                data-specs='{"Battery":"40 hours","Connectivity":"Bluetooth","Type":"Over-ear"}'>
+                <img src="images/accessories/jbl.jpg" alt="JBL Wireless Headphones" width="240" height="240" loading="lazy">
+                <h2 class="product-name">JBL Wireless Headphones</h2>
+                <p class="price">Ksh 8,500</p>
+                <dl class="specs">
+                    <div><dt>Battery</dt><dd>40 hours</dd></div>
+                    <div><dt>Connectivity</dt><dd>Bluetooth</dd></div>
+                </dl>
+                <div class="card-actions">
+                    <button type="button" class="btn btn-primary" data-action="add-to-cart">Add to cart</button>
+                    <button type="button" class="btn btn-secondary" data-action="compare" aria-pressed="false">Compare</button>
+                </div>
+            </article>
+
+            <!-- Sample products: replace with your real items and prices -->
+            <article class="product-card" data-id="p4" data-name="Infinix Hot 50" data-price="18500" data-category="phones"
+                data-image="images/phones/infinix.jpg"
+                data-specs='{"RAM":"8GB","Storage":"128GB","Display":"6.7 in","Battery":"5000 mAh"}'>
+                <img src="images/phones/infinix.jpg" alt="Infinix Hot 50" width="240" height="240" loading="lazy">
+                <h2 class="product-name">Infinix Hot 50</h2>
+                <p class="price">Ksh 18,500</p>
+                <dl class="specs">
+                    <div><dt>RAM</dt><dd>8GB</dd></div>
+                    <div><dt>Storage</dt><dd>128GB</dd></div>
+                </dl>
+                <div class="card-actions">
+                    <button type="button" class="btn btn-primary" data-action="add-to-cart">Add to cart</button>
+                    <button type="button" class="btn btn-secondary" data-action="compare" aria-pressed="false">Compare</button>
+                </div>
+            </article>
+
+            <article class="product-card" data-id="p5" data-name="Apple iPad 10th Gen" data-price="52000" data-category="tablets"
+                data-image="images/tablets/ipad.jpg"
+                data-specs='{"RAM":"4GB","Storage":"64GB","Display":"10.9 in","Battery":"10 hours"}'>
+                <img src="images/tablets/ipad.jpg" alt="Apple iPad 10th Generation" width="240" height="240" loading="lazy">
+                <h2 class="product-name">Apple iPad 10th Gen</h2>
+                <p class="price">Ksh 52,000</p>
+                <dl class="specs">
+                    <div><dt>RAM</dt><dd>4GB</dd></div>
+                    <div><dt>Storage</dt><dd>64GB</dd></div>
+                </dl>
+                <div class="card-actions">
+                    <button type="button" class="btn btn-primary" data-action="add-to-cart">Add to cart</button>
+                    <button type="button" class="btn btn-secondary" data-action="compare" aria-pressed="false">Compare</button>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- Shown by JS when search or filter finds nothing -->
+        <p class="empty-state" id="empty-state" hidden>
+            No products match your search. Try another word or choose All.
+        </p>
+
+        <!-- Compare tray: shows picked products and links to compare.html -->
+        <aside class="compare-tray" id="compare-tray" aria-label="Products selected for comparison" hidden>
+            <p id="compare-status" aria-live="polite">0 of 2 products selected</p>
+            <ul id="compare-list"></ul>
+            <a class="btn btn-primary" id="compare-link" href="compare.html">Compare now</a>
+            <button type="button" class="btn btn-secondary" id="compare-clear">Clear</button>
+        </aside>
+
+    </main>
+
+    <footer class="site-footer">
+        <nav aria-label="Footer navigation">
             <a href="index.html">Home</a>
             <a href="products.html">Products</a>
             <a href="compare.html">Compare</a>
             <a href="cart.html">Cart</a>
             <a href="order.html">Order</a>
         </nav>
-
-    </header>
-
-    <main>
-
-        <h2>Our Products</h2>
-
-        <p>Browse our available gadgets.</p>
-
-        <!-- Product 1 -->
-        <section>
-
-            <article>
-                <h3>Samsung Galaxy S25</h3>
-                <img src="images/samsung.jpg"
-                     alt="Samsung Galaxy S25"
-                     width="200">
-
-                <p>Price: Ksh 85,000</p>
-                <p>RAM: 12GB</p>
-                <p>Storage: 256GB</p>
-
-                <button type="button">Add to Cart</button>
-            </article>
-
-            <!-- Product 2 -->
-            <article>
-                <h3>HP EliteBook Laptop</h3>
-
-                <img src="images/hp.jpg"
-                     alt="HP EliteBook Laptop"
-                     width="200">
-
-                <p>Price: Ksh 65,000</p>
-                <p>RAM: 16GB</p>
-                <p>Storage: 512GB SSD</p>
-
-                <button type="button">Add to Cart</button>
-            </article>
-
-            <!-- Product 3 -->
-            <article>
-                <h3>JBL Wireless Headphones</h3>
-
-                <img src="images/jbl.jpg"
-                     alt="JBL Wireless Headphones"
-                     width="200">
-
-                <p>Price: Ksh 8,500</p>
-                <p>Battery: 40 Hours</p>
-                <p>Connectivity: Bluetooth</p>
-
-                <button type="button">Add to Cart</button>
-            </article>
-
-        </section>
-
-    </main>
-
-    <footer>
-        <p>&copy; 2026 Tech Gadget Store. All rights reserved.</p>
+        <p>&copy; 2026 Tech Gadget Store. Group 21. All rights reserved.</p>
     </footer>
 
+    <script src="js/main.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/compare.js" defer></script>
+    <script src="js/products.js" defer></script>
 </body>
+
 </html>

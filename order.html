@@ -4,84 +4,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Enter your delivery details and payment method to place your Tech Gadget Store order.">
     <title>Place Order | Tech Gadget Store</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>Tech Gadget Store</h1>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-        <nav>
+    <header class="site-header">
+        <a class="logo" href="index.html">Tech Gadget Store</a>
+
+        <form class="search-form" id="search-form" role="search" action="products.html" method="get">
+            <label for="search-input" class="visually-hidden">Search products</label>
+            <input type="search" id="search-input" name="q" placeholder="Search phones, laptops, accessories">
+            <button type="submit">Search</button>
+        </form>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="compare.html">Compare</a>
+            <a href="cart.html">Cart <span class="cart-badge" id="cart-count" aria-label="Items in cart">0</span></a>
+            <a href="order.html" aria-current="page">Order</a>
+        </nav>
+    </header>
+
+    <main id="main-content">
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a> / <a href="cart.html">Cart</a> / <span>Order</span>
+        </nav>
+
+        <h1>Complete Your Order</h1>
+        <p>Fill in your details below. Fields marked * are required.</p>
+
+        <!-- Shown by JS after a successful order -->
+        <section class="order-confirmation" id="order-confirmation" role="status" tabindex="-1" hidden>
+            <h2>Thank you, your order is placed</h2>
+            <p id="confirmation-text"></p>
+            <a class="btn btn-primary" href="products.html">Continue shopping</a>
+        </section>
+
+        <div class="order-layout" id="order-layout">
+
+            <!-- Left column: order form -->
+            <form class="order-form" id="order-form" action="#" method="post">
+
+                <fieldset>
+                    <legend>Customer information</legend>
+
+                    <div class="form-field">
+                        <label for="fullname">Full name *</label>
+                        <input type="text" id="fullname" name="fullname" autocomplete="name"
+                               placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="email">Email address *</label>
+                        <input type="email" id="email" name="email" autocomplete="email"
+                               placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="phone">Phone number *</label>
+                        <input type="tel" id="phone" name="phone" autocomplete="tel"
+                               placeholder="0712345678"
+                               pattern="(\+254|0)[17][0-9]{8}"
+                               title="Enter a Kenyan number, for example 0712345678 or +254712345678"
+                               required>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Delivery</legend>
+
+                    <div class="form-field">
+                        <label for="address">Delivery address *</label>
+                        <textarea id="address" name="address" rows="4" autocomplete="street-address"
+                                  placeholder="Town, street, building and any landmark" required></textarea>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Payment method *</legend>
+
+                    <div class="radio-option">
+                        <input type="radio" id="pay-mpesa" name="payment" value="mpesa" required>
+                        <label for="pay-mpesa">M-Pesa</label>
+                    </div>
+
+                    <div class="radio-option">
+                        <input type="radio" id="pay-card" name="payment" value="card">
+                        <label for="pay-card">Credit or debit card</label>
+                    </div>
+
+                    <div class="radio-option">
+                        <input type="radio" id="pay-cash" name="payment" value="cash">
+                        <label for="pay-cash">Cash on delivery</label>
+                    </div>
+                </fieldset>
+
+                <!-- Filled by JS when a field is invalid -->
+                <p class="form-error" id="form-error" role="alert" hidden></p>
+
+                <button type="submit" class="btn btn-primary" id="place-order">Place order</button>
+            </form>
+
+            <!-- Right column: summary read from the cart -->
+            <aside class="order-summary" aria-labelledby="order-summary-title">
+                <h2 id="order-summary-title">Order summary</h2>
+
+                <!-- order.js or cart.js fills this list from the saved cart -->
+                <ul class="order-items" id="order-items">
+                    <li>Your cart is empty.</li>
+                </ul>
+
+                <dl class="summary-list">
+                    <div>
+                        <dt>Total items</dt>
+                        <dd id="order-total-items">0</dd>
+                    </div>
+                    <div class="summary-total">
+                        <dt>Total price</dt>
+                        <dd id="order-total">Ksh 0</dd>
+                    </div>
+                </dl>
+
+                <a href="cart.html">Edit cart</a>
+            </aside>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <nav aria-label="Footer navigation">
             <a href="index.html">Home</a>
             <a href="products.html">Products</a>
             <a href="compare.html">Compare</a>
             <a href="cart.html">Cart</a>
             <a href="order.html">Order</a>
         </nav>
-    </header>
-
-    <main>
-
-        <h2>Complete Your Order</h2>
-
-        <p>Please provide your details to place an order.</p>
-
-        <section>
-
-            <h3>Customer Information</h3>
-
-            <form action="#" method="post">
-
-                <label for="fullname">Full Name:</label>
-                <input type="text" id="fullname" name="fullname"
-                       placeholder="Enter your full name" required>
-
-                <br><br>
-
-                <label for="email">Email Address:</label>
-                <input type="email" id="email" name="email"
-                       placeholder="Enter your email" required>
-
-                <br><br>
-
-                <label for="phone">Phone Number:</label>
-                <input type="tel" id="phone" name="phone"
-                       placeholder="Enter your phone number" required>
-
-                <br><br>
-
-                <label for="address">Delivery Address:</label>
-                <textarea id="address" name="address"
-                          placeholder="Enter your delivery address"
-                          rows="4" required></textarea>
-
-                <br><br>
-
-                <label for="payment">Payment Method:</label>
-
-                <select id="payment" name="payment" required>
-
-                    <option value="">Select Payment Method</option>
-                    <option value="mpesa">M-Pesa</option>
-                    <option value="card">Credit/Debit Card</option>
-                    <option value="cash">Cash on Delivery</option>
-
-                </select>
-
-                <br><br>
-
-                <button type="submit">Place Order</button>
-
-            </form>
-
-        </section>
-
-    </main>
-
-    <footer>
-        <p>&copy; 2026 Tech Gadget Store. All rights reserved.</p>
+        <p>&copy; 2026 Tech Gadget Store. Group 21. All rights reserved.</p>
     </footer>
 
+    <script src="js/main.js" defer></script>
+    <script src="js/cart.js" defer></script>
 </body>
+
 </html>

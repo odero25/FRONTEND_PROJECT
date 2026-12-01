@@ -1,11 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tech Gadget Store</title>
+    <meta name="description" content="Tech Gadget Store: shop phones, laptops, tablets and accessories. Compare specs and order online.">
+    <title>Tech Gadget Store | Phones, Laptops and Accessories</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <style>
     * {
@@ -46,61 +47,184 @@
 
 <body>
 
-    <!-- Website Header -->
-    <header>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-        <h1>Tech Gadget Store</h1>
+    <!-- Promo bar -->
+    <div class="promo-bar" role="note">
+        Midseason sale: 20% off selected gadgets. Discount applied at checkout.
+    </div>
 
-        <nav>
+    <!-- Header (same on every page) -->
+    <header class="site-header">
+        <a class="logo" href="index.html">Tech Gadget Store</a>
+
+        <form class="search-form" id="search-form" role="search" action="products.html" method="get">
+            <label for="search-input" class="visually-hidden">Search products</label>
+            <input type="search" id="search-input" name="q" placeholder="Search phones, laptops, accessories">
+            <button type="submit">Search</button>
+        </form>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html" aria-current="page">Home</a>
+            <a href="products.html">Products</a>
+            <a href="compare.html">Compare</a>
+            <a href="cart.html">Cart <span class="cart-badge" id="cart-count" aria-label="Items in cart">0</span></a>
+            <a href="order.html">Order</a>
+        </nav>
+    </header>
+
+    <main id="main-content">
+
+        <!-- Hero -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-text">
+                <h1 id="hero-title">Find the right gadget, compare it, and order in minutes</h1>
+                <p>Browse specs side by side before you buy. Phones, laptops, tablets and accessories at fair prices.</p>
+                <a class="btn btn-primary" href="products.html">Shop products</a>
+                <a class="btn btn-secondary" href="compare.html">Compare two products</a>
+            </div>
+            <img class="hero-image" src="images/phones/hero-phone.jpg" alt="A smartphone held in one hand" width="480" height="360">
+        </section>
+
+        <!-- Categories -->
+        <section class="categories" aria-labelledby="categories-title">
+            <h2 id="categories-title">Shop by category</h2>
+
+            <ul class="category-list">
+                <li>
+                    <a class="category-card" href="products.html?category=phones">
+                        <img src="images/phones/category.jpg" alt="" width="200" height="150" loading="lazy">
+                        <h3>Smartphones</h3>
+                        <p>The latest phones, from budget to flagship.</p>
+                    </a>
+                </li>
+                <li>
+                    <a class="category-card" href="products.html?category=laptops">
+                        <img src="images/laptops/category.jpg" alt="" width="200" height="150" loading="lazy">
+                        <h3>Laptops</h3>
+                        <p>Powerful laptops for work and study.</p>
+                    </a>
+                </li>
+                <li>
+                    <a class="category-card" href="products.html?category=tablets">
+                        <img src="images/tablets/category.jpg" alt="" width="200" height="150" loading="lazy">
+                        <h3>Tablets</h3>
+                        <p>Light, portable screens for reading and notes.</p>
+                    </a>
+                </li>
+                <li>
+                    <a class="category-card" href="products.html?category=accessories">
+                        <img src="images/accessories/category.jpg" alt="" width="200" height="150" loading="lazy">
+                        <h3>Accessories</h3>
+                        <p>Headphones, chargers, cases and more.</p>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Featured products: product cards -->
+        <section class="featured" aria-labelledby="featured-title">
+            <div class="section-head">
+                <h2 id="featured-title">Featured products</h2>
+                <a href="products.html">View all products</a>
+            </div>
+
+            <div class="product-grid" id="featured-grid">
+
+                <article class="product-card" data-id="p1" data-name="Vortex X1 Phone" data-price="299" data-category="phones">
+                    <span class="badge">Sale</span>
+                    <img src="images/phones/vortex-x1.jpg" alt="Vortex X1 smartphone" width="240" height="240" loading="lazy">
+                    <h3>Vortex X1 Phone</h3>
+                    <ul class="key-specs">
+                        <li>6.5" display</li>
+                        <li>128 GB storage</li>
+                        <li>5000 mAh battery</li>
+                    </ul>
+                    <p class="price">$299.00</p>
+                    <div class="card-actions">
+                        <button type="button" class="btn btn-primary" data-action="add-to-cart">Add to cart</button>
+                        <button type="button" class="btn btn-secondary" data-action="compare" aria-pressed="false">Compare</button>
+                    </div>
+                </article>
+
+                <article class="product-card" data-id="p2" data-name="Helix Pro Laptop" data-price="899" data-category="laptops">
+                    <img src="images/laptops/helix-pro.jpg" alt="Helix Pro laptop" width="240" height="240" loading="lazy">
+                    <h3>Helix Pro Laptop</h3>
+                    <ul class="key-specs">
+                        <li>15.6" display</li>
+                        <li>16 GB RAM</li>
+                        <li>512 GB SSD</li>
+                    </ul>
+                    <p class="price">$899.00</p>
+                    <div class="card-actions">
+                        <button type="button" class="btn btn-primary" data-action="add-to-cart">Add to cart</button>
+                        <button type="button" class="btn btn-secondary" data-action="compare" aria-pressed="false">Compare</button>
+                    </div>
+                </article>
+
+            <article>
+                <h3>Laptops</h3>
+                <p>Find powerful laptops for work and study.</p>
+            </article>
+
+                <article class="product-card" data-id="p4" data-name="WH-200 Wireless Headphones" data-price="120" data-category="accessories">
+                    <img src="images/accessories/wh-200.jpg" alt="WH-200 wireless headphones" width="240" height="240" loading="lazy">
+                    <h3>WH-200 Wireless Headphones</h3>
+                    <ul class="key-specs">
+                        <li>Bluetooth 5.3</li>
+                        <li>30 hours battery</li>
+                        <li>Noise cancelling</li>
+                    </ul>
+                    <p class="price">$120.00</p>
+                    <div class="card-actions">
+                        <button type="button" class="btn btn-primary" data-action="add-to-cart">Add to cart</button>
+                        <button type="button" class="btn btn-secondary" data-action="compare" aria-pressed="false">Compare</button>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- Shows how many products are picked for comparison -->
+            <p class="compare-status" id="compare-status" aria-live="polite"></p>
+        </section>
+
+        <!-- Why shop with us -->
+        <section class="benefits" aria-labelledby="benefits-title">
+            <h2 id="benefits-title">Why shop with us</h2>
+            <ul class="benefit-list">
+                <li>
+                    <h3>Compare before you buy</h3>
+                    <p>Pick any two products and see their specs side by side.</p>
+                </li>
+                <li>
+                    <h3>Clear prices</h3>
+                    <p>The price you see is the price you pay, with no hidden fees.</p>
+                </li>
+                <li>
+                    <h3>Simple ordering</h3>
+                    <p>Fill in one short form and we confirm your order.</p>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- Footer (same on every page) -->
+    <footer class="site-footer">
+        <nav aria-label="Footer navigation">
             <a href="index.html">Home</a>
             <a href="products.html">Products</a>
             <a href="compare.html">Compare</a>
             <a href="cart.html">Cart</a>
             <a href="order.html">Order</a>
         </nav>
-
-    </header>
-
-    <!-- Main Content -->
-    <main>
-
-        <section>
-            <h2>Welcome to Tech Gadget Store</h2>
-
-            <p>
-                Discover the latest technology and gadgets
-                at affordable prices.
-            </p>
-
-            <a href="products.html">Explore Products</a>
-        </section>
-
-        <section>
-            <h2>Our Categories</h2>
-
-            <article>
-                <h3>Smartphones</h3>
-                <p>Discover the latest smartphones.</p>
-            </article>
-
-            <article>
-                <h3>Laptops</h3>
-                <p>Find powerful laptops for work , study and gaming.</p>
-            </article>
-
-            <article>
-                <h3>Accessories</h3>
-                <p>Explore headphones, chargers and more.</p>
-            </article>
-
-        </section>
-
-    </main>
-
-    <!-- Website Footer -->
-    <footer>
-        <p>&copy; 2026 Tech Gadget Store. All rights reserved.</p>
+        <p>&copy; 2026 Tech Gadget Store. Group 21. All rights reserved.</p>
     </footer>
 
+    <!-- Scripts: main.js runs first (search + cart badge), then page features -->
+    <script src="js/main.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/compare.js" defer></script>
 </body>
+
 </html>
