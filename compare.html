@@ -4,83 +4,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compare two gadgets side by side: price, RAM, storage, battery and more.">
     <title>Compare Products | Tech Gadget Store</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <header>
-        <h1>Tech Gadget Store</h1>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-        <nav>
+    <header class="site-header">
+        <a class="logo" href="index.html">Tech Gadget Store</a>
+
+        <form class="search-form" id="search-form" role="search" action="products.html" method="get">
+            <label for="search-input" class="visually-hidden">Search products</label>
+            <input type="search" id="search-input" name="q" placeholder="Search phones, laptops, accessories">
+            <button type="submit">Search</button>
+        </form>
+
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="compare.html" aria-current="page">Compare</a>
+            <a href="cart.html">Cart <span class="cart-badge" id="cart-count" aria-label="Items in cart">0</span></a>
+            <a href="order.html">Order</a>
+        </nav>
+    </header>
+
+    <main id="main-content">
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a> / <span>Compare</span>
+        </nav>
+
+        <h1>Compare Products</h1>
+        <p>Compare two gadgets side by side to find the best option.</p>
+
+        <!-- Shown by JS when fewer than 2 products are picked -->
+        <p class="empty-state" id="compare-empty" hidden>
+            Pick two products to compare.
+            <a href="products.html">Go to products</a>
+        </p>
+
+        <section class="compare-section" aria-labelledby="compare-title">
+
+            <h2 id="compare-title">Product comparison</h2>
+
+            <!-- Wrapper lets the table scroll sideways on small screens -->
+            <div class="table-wrap">
+                <table class="compare-table" id="compare-table">
+                    <caption class="visually-hidden">Specifications of the two selected products</caption>
+
+                    <thead>
+                        <tr id="compare-head">
+                            <th scope="col">Specifications</th>
+                            <th scope="col">Samsung Galaxy S25</th>
+                            <th scope="col">iPhone 16</th>
+                        </tr>
+                    </thead>
+
+                    <!-- Sample rows. compare.js replaces them with the two picked products. -->
+                    <tbody id="compare-body">
+                        <tr>
+                            <th scope="row">Price</th>
+                            <td>Ksh 85,000</td>
+                            <td>Ksh 110,000</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">RAM</th>
+                            <td>12GB</td>
+                            <td>8GB</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Storage</th>
+                            <td>256GB</td>
+                            <td>256GB</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Battery</th>
+                            <td>4000mAh</td>
+                            <td>3561mAh</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Operating System</th>
+                            <td>Android</td>
+                            <td>iOS</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="compare-actions">
+                <a class="btn btn-secondary" href="products.html">Choose different products</a>
+                <button type="button" class="btn btn-secondary" id="compare-clear">Clear comparison</button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <nav aria-label="Footer navigation">
             <a href="index.html">Home</a>
             <a href="products.html">Products</a>
             <a href="compare.html">Compare</a>
             <a href="cart.html">Cart</a>
             <a href="order.html">Order</a>
         </nav>
-    </header>
-
-    <main>
-
-        <h2>Compare Products</h2>
-        <p>Compare different gadgets to find the best option.</p>
-
-        <section>
-
-            <h3>Product Comparison</h3>
-
-            <table border="1">
-
-                <thead>
-                    <tr>
-                        <th>Specifications</th>
-                        <th>Samsung Galaxy S25</th>
-                        <th>iPhone 16</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <th>Price</th>
-                        <td>Ksh 85,000</td>
-                        <td>Ksh 110,000</td>
-                    </tr>
-
-                    <tr>
-                        <th>RAM</th>
-                        <td>12GB</td>
-                        <td>8GB</td>
-                    </tr>
-
-                    <tr>
-                        <th>Storage</th>
-                        <td>256GB</td>
-                        <td>256GB</td>
-                    </tr>
-
-                    <tr>
-                        <th>Battery</th>
-                        <td>4000mAh</td>
-                        <td>3561mAh</td>
-                    </tr>
-
-                    <tr>
-                        <th>Operating System</th>
-                        <td>Android</td>
-                        <td>iOS</td>
-                    </tr>
-                </tbody>
-
-            </table>
-
-        </section>
-
-    </main>
-
-    <footer>
-        <p>&copy; 2026 Tech Gadget Store. All rights reserved.</p>
+        <p>&copy; 2026 Tech Gadget Store. Group 21. All rights reserved.</p>
     </footer>
 
+    <script src="js/main.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/compare.js" defer></script>
 </body>
+
 </html>
