@@ -1,0 +1,184 @@
+/* =====================================================================
+   TECH GADGET STORE - GROUP 21 - style.css
+
+   HOW TO USE THIS FILE
+   1. Work ONLY inside your own section (marked MEMBER 1, 2 or 3).
+   2. Do NOT rename classes or IDs. Style what is already in the HTML.
+   3. Use the colour variables below, e.g. color: var(--color-primary);
+      Never type a colour code directly in your section.
+   4. Mobile first: write the phone layout first, then add the
+      @media (min-width: 600px) and @media (min-width: 900px) blocks.
+      Use only those two breakpoints.
+   5. Test in the browser at phone width and desktop width.
+      (Chrome: right-click > Inspect > click the phone/tablet icon.)
+   6. When you finish, delete the hint comments in your section and keep
+      the code.
+
+   MERGE ORDER: Member 1, then Member 2, then Member 3.
+   ===================================================================== */
+
+
+/* =====================================================================
+   SHARED VARIABLES (Member 1 owns this block - everyone else only uses it)
+   ===================================================================== */
+:root {
+    --color-primary: #2f5bea;
+    --color-primary-dark: #2447c0;
+    --color-bg: #f6f7fb;
+    --color-surface: #ffffff;
+    --color-text: #1b1f2a;
+    --color-muted: #646b7a;
+    --color-border: #dfe3ec;
+    --color-sale: #2e7d4f;
+    --color-error: #c62828;
+    --radius: 8px;
+    --space: 1rem;
+    --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+
+/* =====================================================================
+   MEMBER 1: BASE, HEADER, FOOTER, BUTTONS
+   Pages affected: ALL five pages.
+   Your work is finished first, because the others build on it.
+
+   TO DO (tick them off as you go):
+   [ ] Reset: * { box-sizing: border-box; } and body margin: 0
+   [ ] body: font-family var(--font), background var(--color-bg),
+       text colour var(--color-text), line-height about 1.5
+   [ ] img { max-width: 100%; height: auto; display: block; }
+   [ ] Links: colour, and an underline on hover
+   [ ] [hidden] { display: none !important; }
+       (VERY IMPORTANT: without it, hidden messages still show)
+   [ ] .visually-hidden: hide it on screen but keep it for screen readers.
+       Hint: position absolute; width 1px; height 1px; overflow hidden;
+       clip: rect(0 0 0 0); white-space: nowrap;
+   [ ] .skip-link: off-screen, but visible when it gets keyboard focus
+   [ ] :focus-visible: a clear outline on every link and button
+   [ ] .btn: padding, border-radius var(--radius), cursor pointer, border
+   [ ] .btn-primary: blue background, white text, darker on hover
+   [ ] .btn-secondary: white background, blue border and text
+   [ ] .badge: small green label (position it in the card corner;
+       Member 2 makes the card position: relative)
+   [ ] .promo-bar: thin full-width bar at the very top, centred text
+   [ ] .site-header: on a phone, items stack (logo, search, nav).
+       At 900px: one row with display: flex; align-items: center;
+       gap: var(--space);
+   [ ] .logo: bold, no underline
+   [ ] .search-form: input grows to fill space, button next to it
+   [ ] .main-nav: row of links that can wrap (flex-wrap: wrap)
+   [ ] .main-nav a[aria-current="page"]: highlight the current page
+   [ ] .cart-badge: small blue circle with the item count
+   [ ] .breadcrumb: small muted text
+   [ ] .site-footer: dark or light bar, centred text, nav links in a row
+   ===================================================================== */
+
+/* Member 1: write your code below this line */
+
+
+
+/* =====================================================================
+   MEMBER 2: HOMEPAGE AND PRODUCTS PAGE
+   Pages affected: index.html, products.html
+   Biggest job: .product-card (it is used on both pages).
+
+   TO DO:
+   HOMEPAGE
+   [ ] .hero: two columns at 900px (text left, image right),
+       stacked on a phone. Hint: display: grid;
+       grid-template-columns: 1fr 1fr; inside the 900px media query.
+   [ ] .hero-text: large heading, space between heading, text and buttons
+   [ ] .hero-image: rounded corners, object-fit: cover
+   [ ] .categories + .category-list: grid, 2 columns on a phone,
+       4 columns at 900px. Remove the list bullets (list-style: none).
+   [ ] .category-card: white card with border, centred text, image on top
+   [ ] .featured + .section-head: heading on the left, "View all" link
+       on the right (display: flex; justify-content: space-between;)
+   [ ] .benefits + .benefit-list: 3 simple columns at 900px
+
+   PRODUCT CARD (used on both pages)
+   [ ] .product-grid: 1 column on a phone, 2 at 600px, 3 or 4 at 900px.
+       Hint: display: grid;
+       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+       gap: var(--space);
+   [ ] .product-card: position: relative; white background; border;
+       border-radius; padding; display: flex; flex-direction: column;
+   [ ] .product-card img: same size on every card.
+       Hint: width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+   [ ] .product-name: medium size heading, not too big
+   [ ] .price: bold, primary colour
+   [ ] .key-specs and .specs: small muted text, remove bullets.
+       .specs is a <dl> with rows of <dt> (name) and <dd> (value);
+       try display: flex; justify-content: space-between; on each row.
+   [ ] .card-actions: push to the bottom of the card
+       Hint: margin-top: auto; display: flex; gap: 0.5rem;
+   [ ] .badge inside the card: position: absolute; top: 0.5rem; left: 0.5rem;
+   [ ] Hover effect on the card (a subtle shadow only)
+
+   PRODUCTS PAGE
+   [ ] .filter-bar: filter buttons in a row that wraps, result count beside
+   [ ] .filter-btn: small pill buttons
+   [ ] .filter-btn.is-active: clearly selected (blue background, white text)
+   [ ] .result-count: small muted text
+   [ ] .empty-state: centred message with space around it
+       (Member 3 only adds page-specific tweaks to this)
+   [ ] .compare-tray: fixed to the bottom of the screen.
+       Hint: position: fixed; bottom: 0; left: 0; right: 0;
+       background white; border-top; padding; display: flex; gap.
+       Add padding-bottom to main so the tray never covers products.
+   [ ] .compare-status: small text inside the tray
+   ===================================================================== */
+
+/* Member 2: write your code below this line */
+
+
+
+/* =====================================================================
+   MEMBER 3: COMPARE, CART AND ORDER PAGES
+   Pages affected: compare.html, cart.html, order.html
+
+   TO DO:
+   TABLES (compare and cart)
+   [ ] .table-wrap: overflow-x: auto; so a wide table scrolls sideways
+       on a phone instead of breaking the page
+   [ ] table: width 100%; border-collapse: collapse;
+   [ ] th, td: padding, bottom border, text-align left
+   [ ] thead th: background colour, stronger text
+   [ ] .compare-table: first column (the spec names, th scope="row")
+       styled as a label column. Hint: tbody th { background: ...; }
+       Optional: alternate row shading with tbody tr:nth-child(even)
+   [ ] .compare-section and .compare-actions: space and buttons in a row
+
+   CART PAGE
+   [ ] .cart-layout: stacked on a phone; two columns at 900px
+       (items wide, summary narrow).
+       Hint: grid-template-columns: 2fr 1fr; gap: 2rem;
+   [ ] .cart-items: white panel with padding
+   [ ] .qty-control: [-] 1 [+] in a row. Hint: display: inline-flex;
+       Make the buttons square, about 2rem wide.
+   [ ] .link-btn: a button that looks like a text link
+       (no background, no border, underline, cursor pointer)
+   [ ] .cart-actions: "Continue shopping" and "Empty cart" on one row
+   [ ] .cart-summary and .order-summary: the SAME style (share one rule):
+       white panel, border, padding. On desktop use position: sticky;
+       top: 1rem; so it follows the page.
+   [ ] .summary-list: each row has the label on the left, value on the right
+   [ ] .summary-total: bold and larger than the other rows, top border
+
+   ORDER PAGE
+   [ ] .order-layout: same two-column idea as .cart-layout
+   [ ] .order-form: white panel
+   [ ] fieldset and legend: border, padding, space between groups
+   [ ] .form-field: label above input with space between fields
+   [ ] input, textarea: width 100%; padding; border; border-radius;
+       font-size at least 1rem (stops zoom on phones)
+   [ ] input:focus, textarea:focus: clear blue outline
+   [ ] input:invalid:not(:placeholder-shown): red border
+       (only after the user has typed something)
+   [ ] .radio-option: radio button and label side by side, easy to tap
+   [ ] .form-error: red text, space above
+   [ ] .order-items: list with no bullets, one product per row
+   [ ] .order-confirmation: green accent, centred, spacious
+   ===================================================================== */
+
+/* Member 3: write your code below this line */
