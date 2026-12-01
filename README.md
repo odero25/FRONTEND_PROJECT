@@ -2,54 +2,35 @@
 
 ## 1. Project Overview
 
-Tech Gadget Store is a web-based gadget shopping platform designed to display technology products, their specifications, and provide customers with an interface for placing orders.
+Tech Gadget Store is a web-based gadget shop. It lists technology products with their specifications, lets customers compare two products, add items to a cart, and place an order.
 
-The project is developed using three core frontend technologies:
+Built with three frontend technologies:
 
-- **HTML:** Provides the structure and content of the website.
-- **CSS:** Handles the appearance, layout, and responsiveness.
-- **JavaScript:** Adds interactivity and dynamic functionality.
+- **HTML:** page structure and content.
+- **CSS:** appearance, layout and responsiveness.
+- **JavaScript:** interactivity (cart, comparison, search).
+
+>
 
 ## 2. Project Structure
 
 ```text
 My_Gadget_store/
 │
-├── index.html
-├── products.html
-│
-└── images/
-```
-
-### File and Folder Description
-
-| File/Folder | Description |
-|---|---|
-| `index.html` | The homepage. Introduces the store and displays product categories. |
-| `products.html` | Displays available gadgets, prices, and product specifications. |
-| `images/` | Stores product images used throughout the website. |
-
-## 3. Planned Project Structure
-
-As development progresses, the project will expand into the following structure:
-
-```text
-My_Gadget_store/
-│
-├── index.html
-├── products.html
-├── compare.html
-├── cart.html
-├── order.html
+├── index.html        Homepage: hero, categories, featured products
+├── products.html     Product listing with search and category filter
+├── compare.html      Side-by-side specifications table
+├── cart.html         Shopping cart with item count and total
+├── order.html        Customer details form and order summary
 │
 ├── css/
 │   └── style.css
 │
 ├── js/
-│   ├── products.js
-│   ├── cart.js
-│   ├── compare.js
-│   └── main.js
+│   ├── main.js       Shared: header search, cart badge
+│   ├── products.js   Search and category filter
+│   ├── cart.js       Add, remove, quantity, totals
+│   └── compare.js    Pick two products and build the table
 │
 ├── images/
 │   ├── phones/
@@ -60,56 +41,61 @@ My_Gadget_store/
 └── README.md
 ```
 
-## 4. Planned Website Features
+## 3. Features
 
-### Product Management
-- Display available gadgets.
-- Show product descriptions and specifications.
-- Search for products.
+### Products
+- Product cards with image, price and key specifications.
+- Search products by name.
+- Filter by category (phones, laptops, tablets, accessories).
 
 ### Product Comparison
-- Select two gadgets.
-- Compare their specifications side by side.
+- Select two products with the **Compare** button.
+- View their specifications side by side in a table.
 
 ### Shopping Cart
 - Add products to the cart.
-- Track the number of items.
-- Calculate the total price.
-- Remove products from the cart.
+- Item count shown in the header on every page.
+- Change quantities and remove products.
+- Total price calculated automatically.
 
-### Order Management
-- Collect customer information.
-- Display an order summary.
-- Provide an order placement interface.
+### Order
+- Customer information form with validation.
+- Order summary taken from the cart.
+- Order confirmation message.
 
-## 5. Technologies
+## 4. Technologies
 
 | Technology | Purpose |
 |---|---|
 | HTML5 | Website structure |
 | CSS3 | Website styling |
 | JavaScript | Website functionality |
-| Git | Version control |
-| GitHub | Source code hosting and collaboration |
+| Git / GitHub | Version control and collaboration |
 
-## 6. Development Approach
 
-The project will be developed in phases:
 
-1. HTML – Build the website structure.
-2. CSS – Style the website and make it responsive.
-3. JavaScript – Implement interactive features.
-4. Integration – Connect the pages and test functionality.
+## 5. Development Approach
 
-## 7. Project Status
+1. **HTML:** build the structure of all five pages.
+2. **CSS:** style the website and make it responsive.
+3. **JavaScript:** implement the interactive features.
+4. **Integration:** connect the pages and test everything.
 
-**Current stage:** HTML development.
+## 6. Team Work Split
 
-The homepage (`index.html`) and product listing page (`products.html`) form the initial foundation of the project.
+| Area | Member | Responsibility |
+|---|---|---|
+| CSS 1 | steve | Base styles, header, footer, buttons |
+| CSS 2 | Brayoo | Homepage and products page |
+| CSS 3 | Frank | Compare, cart and order pages |
 
-Additional pages and functionality will be implemented progressively.
+### Shared Conventions
+- Class names and IDs in the HTML are not renamed without telling the group.
+- Each member works in their own marked section of `css/style.css`.
+- Each member works on their own Git branch and merges through a pull request.
+
 
 ---
 
-**Group:** 21  
+**Group:** 21
 **Project:** Tech Gadget Store
