@@ -44,6 +44,7 @@
 
    TO DO (tick them off as you go):
    [ ] Reset: * { box-sizing: border-box; } and body margin: 0
+     
    [ ] body: font-family var(--font), background var(--color-bg),
        text colour var(--color-text), line-height about 1.5
    [ ] img { max-width: 100%; height: auto; display: block; }
@@ -74,7 +75,280 @@
    ===================================================================== */
 
 /* Member 1: write your code below this line */
+/* STEP 1: Reset and base styles */
+/* ===== STEPHEN: CSS RESET AND GLOBAL STYLING ===== */
 
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.5;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* STEP 2: Accessibility and focus styles */
+/* ===== STEPHEN: LINKS AND ACCESSIBILITY ===== */
+
+/* General links */
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Hide content visually but keep it available to screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Skip link */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    background: var(--color-primary);
+    color: white;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* Keyboard accessibility */
+:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* STEP 3: Buttons and badges */
+/* ===== STEPHEN: BUTTONS AND BADGES ===== */
+
+/* General button styling */
+.btn {
+    display: inline-block;
+    padding: 0.65rem 1.2rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-family: var(--font);
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+/* Primary button */
+.btn-primary {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
+
+.btn-primary:hover {
+    background: var(--color-primary-dark);
+    color: white;
+}
+
+/* Secondary button */
+.btn-secondary {
+    background: var(--color-surface);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+    background: var(--color-bg);
+}
+
+/* Product badge */
+.badge {
+    display: inline-block;
+    background: var(--color-sale);
+    color: white;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+/* STEP 4: Promo bar, header, and footer */
+/* ===== STEPHEN: PROMO BAR ===== */
+
+.promo-bar {
+    width: 100%;
+    padding: 0.5rem var(--space);
+    background: var(--color-primary-dark);
+    color: white;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* ===== STEPHEN: SITE HEADER ===== */
+/* ===== STEPHEN: SITE HEADER ===== */
+
+.site-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space);
+    padding: var(--space);
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Store logo */
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.logo:hover {
+    text-decoration: none;
+}
+
+/* Search form */
+.search-form {
+    display: flex;
+    width: 100%;
+    gap: 0.5rem;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.65rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font: inherit;
+}
+
+.search-form button {
+    padding: 0.65rem 1rem;
+}
+
+/* Main navigation */
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.main-nav a {
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+.main-nav a[aria-current="page"] {
+    color: var(--color-primary);
+    font-weight: 800;
+}
+
+/* Cart item count */
+.cart-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+@media (min-width: 900px) {
+
+    .site-header {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space);
+    }
+
+    .search-form {
+        flex: 1;
+        max-width: 450px;
+    }
+
+    .main-nav {
+        margin-left: auto;
+        align-items: center;
+    }
+
+}
+
+/* Breadcrumbs */
+/* ===== STEPHEN: BREADCRUMB ===== */
+
+.breadcrumb {
+    padding: 0.75rem var(--space);
+    color: var(--color-muted);
+    font-size: 0.875rem;
+}
+
+.breadcrumb a {
+    color: var(--color-primary);
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+
+/* ===== STEPHEN: SITE FOOTER ===== */
+
+.site-footer {
+    padding: 2rem var(--space);
+    background: var(--color-text);
+    color: white;
+    text-align: center;
+}
+
+.site-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.site-footer a {
+    color: white;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
 
 
 /* =====================================================================
