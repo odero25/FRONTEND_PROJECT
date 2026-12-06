@@ -1208,3 +1208,676 @@ body:has(.compare-tray) main {
     }
 
 }
+
+
+/* =====================================================================
+   DESIGN REFRESH - matches the two reference screenshots
+   (Stockmart homepage + TheShop cart/checkout)
+
+   WHY A SEPARATE SECTION: it sits at the END of the file, so it overrides
+   the earlier rules without touching Stephen's, Brayo's or Frank's code.
+   Each block says which reference it copies. To go back to the old look,
+   delete everything below this comment.
+   ===================================================================== */
+
+/* ---------- 1. Design tokens (lighter, bluer, squarer corners) ---------- */
+:root {
+    --color-primary: #3558d6;
+    --color-primary-dark: #2745b5;
+    --color-bg: #f5f6f8;
+    --color-surface: #ffffff;
+    --color-text: #14171f;
+    --color-muted: #6b7280;
+    --color-border: #e5e7ec;
+    --color-sale: #3b8a4f;
+    --color-tint: #e9eeff;
+    --color-panel: #f2f7ff;
+    --radius: 6px;
+    --radius-lg: 16px;
+    --page-width: 1200px;
+    --edge: max(1rem, calc((100vw - var(--page-width)) / 2));
+}
+
+/* Centre all page content in one column (Stockmart + TheShop) */
+main {
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding: 0 1rem 2.5rem;
+}
+
+main h1 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    margin: 0.5rem 0 0.25rem;
+}
+
+main h2 {
+    font-size: 1.25rem;
+}
+
+.breadcrumb {
+    padding-left: 0;
+}
+
+/* ---------- 2. Promo bar: thin black strip (Stockmart) ---------- */
+.promo-bar {
+    background: #111;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    padding: 0.4rem var(--space);
+}
+
+/* ---------- 3. Header: logo icon, bordered search, small links ---------- */
+.site-header {
+    padding-inline: var(--edge);
+    border-bottom: 0;
+    padding-block: 0.9rem;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text);
+    font-size: 1.15rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.logo::before {
+    content: "T";
+    display: inline-grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 6px;
+    background: var(--color-primary);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.search-form {
+    gap: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.search-form input {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+}
+
+.search-form input:focus-visible {
+    outline-offset: -2px;
+}
+
+.search-form button {
+    border: 0;
+    border-left: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-primary);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0 1rem;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background: var(--color-tint);
+}
+
+.main-nav {
+    gap: 1.25rem;
+}
+
+.main-nav a {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.main-nav a[aria-current="page"] {
+    font-weight: 700;
+}
+
+.cart-badge {
+    background: var(--color-primary);
+    min-width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+    margin-left: 0.15rem;
+}
+
+/* Category link row under the header (Stockmart: Phones, Laptops, ...) */
+.category-nav {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0.55rem var(--edge);
+    overflow-x: auto;
+    white-space: nowrap;
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.category-nav a {
+    color: var(--color-text);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.category-nav a:hover {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+/* ---------- 4. Buttons: smaller, flatter ---------- */
+.btn {
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    padding: 0.6rem 1.1rem;
+}
+
+.btn-secondary {
+    background: transparent;
+}
+
+.btn-secondary:hover {
+    background: var(--color-tint);
+    text-decoration: none;
+}
+
+.btn-secondary[aria-pressed="true"] {
+    background: var(--color-tint);
+}
+
+/* ---------- 5. Homepage hero: bento grid (Stockmart) ---------- */
+.hero-grid {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.hero {
+    margin: 0;
+    padding: 1.5rem;
+    gap: 1rem;
+    background: linear-gradient(120deg, #e4e9ff 0%, #f1f4ff 100%);
+    border-radius: var(--radius);
+}
+
+.hero-text h1 {
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    margin: 0 0 0.75rem;
+}
+
+.hero-text p {
+    max-width: 34ch;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+}
+
+.hero-text .btn {
+    margin: 0 0.4rem 0.4rem 0;
+}
+
+.hero-image {
+    max-height: 320px;
+    margin-inline: auto;
+    object-fit: contain;
+    border-radius: var(--radius);
+}
+
+.hero-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    min-height: 150px;
+    padding: 1rem;
+    border-radius: var(--radius);
+    color: var(--color-text);
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-tile:hover {
+    text-decoration: none;
+}
+
+.hero-tile-laptops {
+    background-image: linear-gradient(to top, rgb(255 255 255 / 92%) 25%, rgb(255 255 255 / 0%)),
+        url("../images/laptops/category.jpg");
+}
+
+.hero-tile-audio {
+    background-image: linear-gradient(to top, rgb(255 255 255 / 92%) 25%, rgb(255 255 255 / 0%)),
+        url("../images/accessories/category.jpg");
+}
+
+.tile-label {
+    align-self: flex-start;
+    padding: 0.1rem 0.45rem;
+    border-radius: 2px;
+    background: var(--color-text);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.hero-tile strong {
+    font-size: 0.95rem;
+}
+
+/* ---------- 6. Section headings and category cards ---------- */
+.categories,
+.featured,
+.benefits {
+    margin-block: 2.25rem;
+}
+
+.category-card {
+    display: block;
+    border: 0;
+    padding: 0.75rem;
+}
+
+.category-card:hover {
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgb(20 23 31 / 8%);
+}
+
+.category-card h3 {
+    font-size: 0.95rem;
+    color: var(--color-text);
+}
+
+.category-card p {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+}
+
+.benefit-list li {
+    padding: 1rem;
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    margin-bottom: 0.75rem;
+}
+
+.benefit-list h3 {
+    margin: 0 0 0.25rem;
+    font-size: 0.95rem;
+}
+
+.benefit-list p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+}
+
+/* ---------- 7. Product cards: clean white tiles, green price (Stockmart) ---------- */
+.product-card {
+    border: 0;
+    border-radius: 4px;
+    padding: 0.75rem 0.75rem 1rem;
+}
+
+.product-card img {
+    border-radius: 2px;
+    object-fit: contain;
+    background: var(--color-surface);
+}
+
+.product-card .badge {
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    background: var(--color-sale);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.product-name {
+    margin: 0.6rem 0 0.2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.key-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 0.6rem;
+    margin: 0.2rem 0 0.4rem;
+    font-size: 0.75rem;
+}
+
+.specs {
+    font-size: 0.75rem;
+}
+
+.price {
+    margin: 0.1rem 0;
+    color: var(--color-sale);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.card-actions {
+    gap: 0.4rem;
+    padding-top: 0.6rem;
+}
+
+.card-actions .btn {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.78rem;
+}
+
+/* Products page filter pills */
+.filter-bar {
+    margin: 1rem 0;
+}
+
+.filter-btn {
+    border-radius: var(--radius);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.filter-btn:hover {
+    background: var(--color-tint);
+}
+
+.filter-btn.is-active:hover {
+    background: var(--color-primary-dark);
+}
+
+.compare-tray {
+    padding-inline: var(--edge);
+}
+
+@media (min-width: 480px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 900px) {
+    .featured .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .hero-grid {
+        grid-template-columns: 2fr 1fr;
+    }
+
+    .hero {
+        grid-row: span 2;
+        grid-template-columns: 1.1fr 1fr;
+        padding: 2.25rem;
+    }
+
+    .hero-tile {
+        min-height: 0;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    }
+}
+
+/* ---------- 8. Cart + checkout: one rounded container, tinted side panel (TheShop) ---------- */
+.cart-layout,
+.order-layout {
+    gap: 0;
+    overflow: hidden;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 34px rgb(20 30 60 / 7%);
+}
+
+.cart-items,
+.order-form {
+    padding: 1.25rem;
+    border: 0;
+    border-radius: 0;
+}
+
+.cart-summary,
+.order-summary {
+    position: static;
+    padding: 1.25rem;
+    border: 0;
+    border-radius: 0;
+    background: var(--color-panel);
+    box-shadow: none;
+}
+
+.cart-items h2,
+.cart-summary h2,
+.order-summary h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+/* Tables: no heavy header or zebra stripes, just thin lines */
+.cart-table {
+    min-width: 520px;
+}
+
+.table-wrap {
+    border: 0;
+    border-radius: 0;
+}
+
+.cart-table thead th,
+.compare-table thead th {
+    background: transparent;
+    color: var(--color-muted);
+    border-bottom: 1px solid var(--color-text);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.compare-table thead th:not(:first-child) {
+    color: var(--color-text);
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.cart-table tbody tr:nth-child(even),
+.compare-table tbody tr:nth-child(even) {
+    background: transparent;
+}
+
+.cart-table tbody tr:last-child th,
+.cart-table tbody tr:last-child td,
+.compare-table tbody tr:last-child th,
+.compare-table tbody tr:last-child td {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.cart-table tbody th {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.compare-table tbody th {
+    background: transparent;
+    color: var(--color-muted);
+    font-weight: 600;
+}
+
+.compare-section {
+    border: 0;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 34px rgb(20 30 60 / 7%);
+}
+
+/* Quantity: plain  -  2  +  */
+.qty-control button {
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+}
+
+.qty-control button:hover {
+    background: var(--color-tint);
+    color: var(--color-primary);
+}
+
+.link-btn {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.link-btn:hover {
+    color: var(--color-error);
+}
+
+/* Summary rows and the big blue button (TheShop "Pay" button) */
+.summary-list > div {
+    padding: 0.6rem 0;
+    border-bottom-color: #d8e3f7;
+}
+
+.cart-summary .btn-primary,
+.order-form button[type="submit"] {
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+.secure-note {
+    margin: 0.75rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+/* ---------- 9. Order form: step rows with blue check + underlined fields (TheShop) ---------- */
+.order-form fieldset {
+    margin: 0;
+    padding: 1rem 0 1.25rem;
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+}
+
+.order-form fieldset + fieldset {
+    margin-top: 1rem;
+}
+
+.order-form legend {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0 0.75rem;
+    color: var(--color-text);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.order-form legend::before {
+    content: "\2713";
+    display: inline-grid;
+    place-items: center;
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+.form-field label {
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.order-form input:not([type="radio"]),
+.order-form textarea {
+    padding: 0.55rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--color-text);
+    border-radius: 0;
+    background: transparent;
+    font-size: 1rem;
+}
+
+.order-form input:focus,
+.order-form textarea:focus {
+    border-bottom-color: var(--color-primary);
+    outline-offset: 4px;
+}
+
+.radio-option {
+    margin-bottom: 0.4rem;
+    border: 1px solid transparent;
+}
+
+.radio-option:has(input:checked) {
+    border-color: var(--color-primary);
+    background: var(--color-panel);
+}
+
+.order-form button[type="submit"] {
+    margin-top: 1.25rem;
+}
+
+.order-items li {
+    border-bottom-color: #d8e3f7;
+    font-size: 0.9rem;
+}
+
+/* ---------- 10. Footer ---------- */
+.site-footer {
+    padding-inline: var(--edge);
+    background: #14171f;
+    font-size: 0.85rem;
+}
+
+@media (min-width: 900px) {
+    .cart-layout,
+    .order-layout {
+        grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+        align-items: stretch;
+    }
+
+    .cart-items,
+    .order-form {
+        padding: 2rem;
+    }
+
+    .cart-summary,
+    .order-summary {
+        padding: 2rem;
+    }
+}

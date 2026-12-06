@@ -8,43 +8,6 @@
     <title>Tech Gadget Store | Phones, Laptops and Accessories</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #099e42;
-      color: #f7f7f4;
-      line-height: 1.6;
-    }
-
-    .announcement {
-      background: #c5f36a;
-      color: #2fc74d;
-      text-align: center;
-      padding: 10px;
-      font-weight: bold;
-      font-size: 14px;
-    }
-      header {
-      border-bottom: 1px solid #2a2c32;
-    }
-
-    nav {
-      width: min(1100px, 90%);
-      margin: auto;
-      min-height: 75px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-</style>
-
 <body>
 
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -54,7 +17,7 @@
         Midseason sale: 20% off selected gadgets. Discount applied at checkout.
     </div>
 
-    <!-- Header (same on every page) -->
+    <!-- Header  -->
     <header class="site-header">
         <a class="logo" href="index.html">Tech Gadget Store</a>
 
@@ -73,9 +36,19 @@
         </nav>
     </header>
 
+    <!-- Category links -->
+    <nav class="category-nav" aria-label="Product categories">
+        <a href="products.html?category=phones">Phones</a>
+        <a href="products.html?category=laptops">Laptops</a>
+        <a href="products.html?category=tablets">Tablets</a>
+        <a href="products.html?category=accessories">Accessories</a>
+        <a href="compare.html">Compare</a>
+    </nav>
+
     <main id="main-content">
 
-        <!-- Hero -->
+        <!-- Hero (bento layout: main panel + two category tiles) -->
+        <div class="hero-grid">
         <section class="hero" aria-labelledby="hero-title">
             <div class="hero-text">
                 <h1 id="hero-title">Find the right gadget, compare it, and order in minutes</h1>
@@ -85,6 +58,16 @@
             </div>
             <img class="hero-image" src="images/phones/hero-phone.jpg" alt="A smartphone held in one hand" width="480" height="360">
         </section>
+
+        <a class="hero-tile hero-tile-laptops" href="products.html?category=laptops">
+            <span class="tile-label">Laptops</span>
+            <strong>Power for work and study</strong>
+        </a>
+        <a class="hero-tile hero-tile-audio" href="products.html?category=accessories">
+            <span class="tile-label">Accessories</span>
+            <strong>Hear the difference</strong>
+        </a>
+        </div>
 
         <!-- Categories -->
         <section class="categories" aria-labelledby="categories-title">
@@ -131,51 +114,58 @@
 
             <div class="product-grid" id="featured-grid">
 
-                <article class="product-card" data-id="p1" data-name="Vortex X1 Phone" data-price="299" data-category="phones">
+                <article class="product-card" data-id="p1" data-name="Samsung Galaxy S25" data-price="85000" data-category="phones" data-image="images/phones/samsung.jpg">
                     <span class="badge">Sale</span>
-                    <img src="images/phones/vortex-x1.jpg" alt="Vortex X1 smartphone" width="240" height="240" loading="lazy">
-                    <h3>Vortex X1 Phone</h3>
+                    <img src="images/phones/samsung.jpg" alt="Samsung Galaxy S25" width="240" height="240" loading="lazy">
+                    <h3 class="product-name">Samsung Galaxy S25</h3>
                     <ul class="key-specs">
-                        <li>6.5" display</li>
-                        <li>128 GB storage</li>
-                        <li>5000 mAh battery</li>
+                        <li>12GB RAM</li>
+                        <li>256GB storage</li>
                     </ul>
-                    <p class="price">$299.00</p>
+                    <p class="price">Ksh 85,000</p>
                     <div class="card-actions">
                         <button type="button" class="btn btn-primary" data-action="add-to-cart">Add to cart</button>
                         <button type="button" class="btn btn-secondary" data-action="compare" aria-pressed="false">Compare</button>
                     </div>
                 </article>
 
-                <article class="product-card" data-id="p2" data-name="Helix Pro Laptop" data-price="899" data-category="laptops">
-                    <img src="images/laptops/helix-pro.jpg" alt="Helix Pro laptop" width="240" height="240" loading="lazy">
-                    <h3>Helix Pro Laptop</h3>
+                <article class="product-card" data-id="p2" data-name="HP EliteBook Laptop" data-price="65000" data-category="laptops" data-image="images/laptops/hp.jpg">
+                    <img src="images/laptops/hp.jpg" alt="HP EliteBook Laptop" width="240" height="240" loading="lazy">
+                    <h3 class="product-name">HP EliteBook Laptop</h3>
                     <ul class="key-specs">
-                        <li>15.6" display</li>
-                        <li>16 GB RAM</li>
-                        <li>512 GB SSD</li>
+                        <li>16GB RAM</li>
+                        <li>512GB SSD</li>
                     </ul>
-                    <p class="price">$899.00</p>
+                    <p class="price">Ksh 65,000</p>
                     <div class="card-actions">
                         <button type="button" class="btn btn-primary" data-action="add-to-cart">Add to cart</button>
                         <button type="button" class="btn btn-secondary" data-action="compare" aria-pressed="false">Compare</button>
                     </div>
                 </article>
 
-            <article>
-                <h3>Laptops</h3>
-                <p>Find powerful laptops for work and study.</p>
-            </article>
-
-                <article class="product-card" data-id="p4" data-name="WH-200 Wireless Headphones" data-price="120" data-category="accessories">
-                    <img src="images/accessories/wh-200.jpg" alt="WH-200 wireless headphones" width="240" height="240" loading="lazy">
-                    <h3>WH-200 Wireless Headphones</h3>
+                <article class="product-card" data-id="p3" data-name="JBL Wireless Headphones" data-price="8500" data-category="accessories" data-image="images/accessories/jbl.jpg">
+                    <span class="badge">Sale</span>
+                    <img src="images/accessories/jbl.jpg" alt="JBL Wireless Headphones" width="240" height="240" loading="lazy">
+                    <h3 class="product-name">JBL Wireless Headphones</h3>
                     <ul class="key-specs">
-                        <li>Bluetooth 5.3</li>
-                        <li>30 hours battery</li>
-                        <li>Noise cancelling</li>
+                        <li>40 hours battery</li>
+                        <li>Bluetooth</li>
                     </ul>
-                    <p class="price">$120.00</p>
+                    <p class="price">Ksh 8,500</p>
+                    <div class="card-actions">
+                        <button type="button" class="btn btn-primary" data-action="add-to-cart">Add to cart</button>
+                        <button type="button" class="btn btn-secondary" data-action="compare" aria-pressed="false">Compare</button>
+                    </div>
+                </article>
+
+                <article class="product-card" data-id="p5" data-name="Apple iPad 10th Gen" data-price="52000" data-category="tablets" data-image="images/tablets/ipad.jpg">
+                    <img src="images/tablets/ipad.jpg" alt="Apple iPad 10th Generation" width="240" height="240" loading="lazy">
+                    <h3 class="product-name">Apple iPad 10th Gen</h3>
+                    <ul class="key-specs">
+                        <li>64GB storage</li>
+                        <li>10.9 in display</li>
+                    </ul>
+                    <p class="price">Ksh 52,000</p>
                     <div class="card-actions">
                         <button type="button" class="btn btn-primary" data-action="add-to-cart">Add to cart</button>
                         <button type="button" class="btn btn-secondary" data-action="compare" aria-pressed="false">Compare</button>
@@ -209,7 +199,7 @@
 
     </main>
 
-    <!-- Footer (same on every page) -->
+    <!-- it is  Footer (same on every page) -->
     <footer class="site-footer">
         <nav aria-label="Footer navigation">
             <a href="index.html">Home</a>
