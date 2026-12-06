@@ -1,0 +1,225 @@
+[1mdiff --git a/css/style.css b/css/style.css[m
+[1mindex 8d9ed37..d6a1e61 100644[m
+[1m--- a/css/style.css[m
+[1m+++ b/css/style.css[m
+[36m@@ -727,4 +727,484 @@[m [mbody:has(.compare-tray) main {[m
+    [ ] .order-confirmation: green accent, centred, spacious[m
+    ===================================================================== */[m
+ [m
+[31m-/* Member 3: write your code below this line */[m
+\ No newline at end of file[m
+[32m+[m[32m/* Member 3: write your code below this line */[m
+[32m+[m
+[32m+[m[32m/* =========================================================[m
+[32m+[m[32m   FRANK: MEMBER 3[m
+[32m+[m[32m   COMPARE, CART AND ORDER PAGES[m
+[32m+[m[32m   ========================================================= */[m
+[32m+[m
+[32m+[m
+[32m+[m[32m/* =========================================================[m
+[32m+[m[32m   1. PRODUCT COMPARISON PAGE[m
+[32m+[m[32m   ========================================================= */[m
+[32m+[m
+[32m+[m[32m/* Comparison section */[m
+[32m+[m[32m.compare-section {[m
+[32m+[m[32m    margin: 2rem 0;[m
+[32m+[m[32m    padding: var(--space);[m
+[32m+[m[32m    background: var(--color-surface);[m
+[32m+[m[32m    border: 1px solid var(--color-border);[m
+[32m+[m[32m    border-radius: var(--radius);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.compare-section h2 {[m
+[32m+[m[32m    margin-top: 0;[m
+[32m+[m[32m    margin-bottom: var(--space);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* Make tables scroll horizontally on small screens */[m
+[32m+[m[32m.table-wrap {[m
+[32m+[m[32m    width: 100%;[m
+[32m+[m[32m    overflow-x: auto;[m
+[32m+[m[32m    border: 1px solid var(--color-border);[m
+[32m+[m[32m    border-radius: var(--radius);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* General table styling */[m
+[32m+[m[32m.compare-table,[m
+[32m+[m[32m.cart-table {[m
+[32m+[m[32m    width: 100%;[m
+[32m+[m[32m    border-collapse: collapse;[m
+[32m+[m[32m    text-align: left;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.compare-table {[m
+[32m+[m[32m    min-width: 550px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.compare-table th,[m
+[32m+[m[32m.compare-table td,[m
+[32m+[m[32m.cart-table th,[m
+[32m+[m[32m.cart-table td {[m
+[32m+[m[32m    padding: 0.85rem;[m
+[32m+[m[32m    border-bottom: 1px solid var(--color-border);[m
+[32m+[m[32m    text-align: left;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* Table headings */[m
+[32m+[m[32m.compare-table thead th,[m
+[32m+[m[32m.cart-table thead th {[m
+[32m+[m[32m    background: var(--color-primary);[m
+[32m+[m[32m    color: white;[m
+[32m+[m[32m    font-weight: 700;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* Specification names */[m
+[32m+[m[32m.compare-table tbody th {[m
+[32m+[m[32m    background: var(--color-bg);[m
+[32m+[m[32m    font-weight: 700;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* Alternate table row colours */[m
+[32m+[m[32m.compare-table tbody tr:nth-child(even),[m
+[32m+[m[32m.cart-table tbody tr:nth-child(even) {[m
+[32m+[m[32m    background: var(--color-bg);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* Remove the last row border */[m
+[32m+[m[32m.compare-table tbody tr:last-child th,[m
+[32m+[m[32m.compare-table tbody tr:last-child td,[m
+[32m+[m[32m.cart-table tbody tr:last-child th,[m
+[32m+[m[32m.cart-table tbody tr:last-child td {[m
+[32m+[m[32m    border-bottom: none;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* Comparison action buttons */[m
+[32m+[m[32m.compare-actions {[m
+[32m+[m[32m    display: flex;[m
+[32m+[m[32m    flex-wrap: wrap;[m
+[32m+[m[32m    justify-content: flex-end;[m
+[32m+[m[32m    gap: 0.75rem;[m
+[32m+[m[32m    margin-top: var(--space);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m
+[32m+[m[32m/* =========================================================[m
+[32m+[m[32m   2. SHOPPING CART PAGE[m
+[32m+[m[32m   ========================================================= */[m
+[32m+[m
+[32m+[m[32m/* Main cart layout */[m
+[32m+[m[32m.cart-layout {[m
+[32m+[m[32m    display: grid;[m
+[32m+[m[32m    grid-template-columns: minmax(0, 1fr);[m
+[32m+[m[32m    gap: var(--space);[m
+[32m+[m[32m    margin-block: 2rem;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* Cart items panel */[m
+[32m+[m[32m.cart-items {[m
+[32m+[m[32m    min-width: 0;[m
+[32m+[m[32m    padding: var(--space);[m
+[32m+[m[32m    background: var(--color-surface);[m
+[32m+[m[32m    border: 1px solid var(--color-border);[m
+[32m+[m[32m    border-radius: var(--radius);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.cart-items h2 {[m
+[32m+[m[32m    margin-top: 0;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* Cart table */[m
+[32m+[m[32m.cart-table {[m
+[32m+[m[32m    min-width: 650px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* Quantity controls */[m
+[32m+[m[32m.qty-control {[m
+[32m+[m[32m    display: inline-flex;[m
+[32m+[m[32m    align-items: center;[m
+[32m+[m[32m    gap: 0.5rem;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.qty-control button {[m
+[32m+[m[32m    width: 2rem;[m
+[32m+[m[32m    height: 2rem;[m
+[32m+[m[32m    border: 1px solid var(--color-border);[m
+[32m+[m[32m    border-radius: var(--radius);[m
+[32m+[m[32m    background: var(--color-surface);[m
+[32m+[m[32m    color: var(--color-primary);[m
+[32m+[m[32m    font-size: 1.1rem;[m
+[32m+[m[32m    font-weight: 700;[m
+[32m+[m[32m    cursor: pointer;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.qty-control button:hover {[m
+[32m+[m[32m    background: var(--color-primary);[m
+[32m+[m[32m    color: white;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.qty-control output {[m
+[32m+[m[32m    min-width: 1.5rem;[m
+[32m+[m[32m    text-align: center;[m
+[32m+[m[32m    font-weight: 700;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* Buttons that look like text links */[m
+[32m+[m[32m.link-btn {[m
+[32m+[m[32m    padding: 0;[m
+[32m+[m[32m    border: none;[m
+[32m+[m[32m    background: transparent;[m
+[32m+[m[32m    color: var(--color-primary);[m
+[32m+[m[32m    font: inherit;[m
+[32m+[m[32m    font-weight: 600;[m
+[32m+[m[32m    text-decoration: underline;[m
+[32m+[m[32m    cursor: pointer;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.link-btn:hover {[m
+[32m+[m[32m    color: var(--color-primary-dark);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* Cart action buttons */[m
+[32m+[m[32m.cart-actions {[m
+[32m+[m[32m    display: flex;[m
+[32m+[m[32m    flex-wrap: wrap;[m
+[32m+[m[32m    align-items: center;[m
+[32m+[m[32m    justify-content: space-between;[m
+[32m+[m[32m    gap: 1rem;[m
+[32m+[m[32m    margin-top: var(--space);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.cart-actions a {[m
+[32m+[m[32m    font-weight: 600;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m
+[32m+[m[32m/* =========================================================[m
+[32m+[m[32m   3. CART AND ORDER SUMMARY[m
+[32m+[m[32m   ========================================================= */[m
+[32m+[m
+[32m+[m[32m.cart-summary,[m
+[32m+[m[32m.order-summary {[m
+[32m+[m[32m    min-width: 0;[m
+[32m+[m[32m    padding: 1.5rem;[m
+[32m+[m[32m    background: var(--color-surface);[m
+[32m+[m[32m    border: 1px solid var(--color-border);[m
+[32m+[m[32m    border-radius: var(--radius);[m
+[32m+[m[32m    box-shadow: 0 3px 10px rgb(27 31 42 / 5%);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.cart-summary h2,[m
+[32m+[m[32m.order-summary h2 {[m
+[32m+[m[32m    margin-top: 0;[m
+[32m+[m[32m    margin-bottom: var(--space);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* Summary rows */[m
+[32m+[m[32m.summary-list {[m
+[32m+[m[32m    margin: 0 0 1.5rem;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.summary-list > div {[m
+[32m+[m[32m    display: flex;[m
+[32m+[m[32m    justify-content: space-between;[m
+[32m+[m[32m    align-items: center;[m
+[32m+[m[32m    gap: 1rem;[m
+[32m+[m[32m    paddi
