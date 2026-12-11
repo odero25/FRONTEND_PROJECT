@@ -16,3 +16,51 @@
    ===================================================================== */
 
 /* STEPHEN: write your code below this line */
+const CART_KEY = "cart";
+const PRODUCTS_URL = "json/products.json";
+
+async function loadProducts() {
+  const response = await fetch(PRODUCTS_URL);
+
+  if (!response.ok) {
+    throw new Error(`Could not load products: ${response.status}`);
+  }
+
+  return response.json();
+}
+
+function formatPrice(amount) {
+  return `Ksh ${Number(amount).toLocaleString("en-KE")}`;
+}
+
+function readCart() {
+  try {
+    const cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    return Array.isArray(cart) ? cart : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveCart(cart) {
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  updateCartCount(cart);
+}
+
+function updateCartCount(cart = readCart()) {
+  const count = cart.reduce((total, item) => total + (Number(item.qty) || 0), 0);
+  const countElement = document.querySelector("#cart-count");
+
+  if (countElement) countElement.textContent = count;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  updateCartCount();
+
+  loadProducts()
+    .then((products) => {
+      console.log("Products loaded:", products);
+      // Use products to render or update the product cards.
+    })
+    .catch((error) => console.error(error));
+});
